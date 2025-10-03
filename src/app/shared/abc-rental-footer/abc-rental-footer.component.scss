@@ -1,0 +1,60 @@
+.abc-footer {
+  background-color: #f8f9fa !important;
+  
+  .brand h3 {
+    color: #172037;
+    font-weight: 600;
+  }
+  
+  .nav-link {
+    color: #6c757d;
+    transition: color 0.2s ease;
+    
+    &:hover {
+      color: #172037;
+    }
+  }
+  
+  .social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: #fff;
+    color: #6c757d;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    border: 1px solid #dee2e6;
+    margin: 0 4px;
+    
+    &:hover {
+      background-color: #172037;
+      color: #fff;
+      border-color: #172037;
+      transform: translateY(-2px);
+    }
+    
+    svg {
+      width: 18px;
+      height: 18px;
+    }
+  }
+  
+  small {
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .abc-footer {
+    .row > div {
+      text-align: center !important;
+    }
+    
+    .social-link {
+      margin: 0 8px;
+    }
+  }
+}

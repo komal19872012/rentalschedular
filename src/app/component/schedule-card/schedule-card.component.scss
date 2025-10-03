@@ -1,0 +1,331 @@
+.schedule-card {
+  background: #ffffff;
+  border-radius: 20px;
+  overflow: hidden;
+  max-width: 100%;
+  height: fit-content;
+  min-height: 480px;
+  box-shadow: 0 -12px #0464bf, 0 4px 11px -5px #0464bf;
+  position: relative;
+
+  /* Top notification bar (light gradient, italic text) */
+  .notification-bar {
+    background: linear-gradient(180deg, #eaf3ff 0%, #f5faff 100%);
+    padding: 16px 24px;
+
+    .notification-content {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      justify-content: center;
+
+      .notification-icon {
+        color: #2f6ce5; /* soft blue icon */
+        width: 12px;
+        height: 12px;
+        flex-shrink: 0;
+        padding: 6px; /* creates space for circular badge */
+        border-radius: 50%;
+        background: #eaf2ff; /* light blue circle */
+        border: 1px solid #d7e6ff; /* subtle ring */
+        box-shadow: 0 1px 2px rgba(47, 108, 229, 0.15);
+      }
+
+      .notification-text {
+        color: #263b50; /* slate/dark-blue */
+        font-size: 14px;
+        line-height: 1.4;
+        font-style: italic;
+        font-weight: 400;
+      }
+    }
+  }
+
+  /* Header section */
+  .header-section {
+    position: relative;
+    padding: 24px 24px 0;
+
+    .date-info {
+      .earliest-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: #22c55e; /* green */
+        margin-bottom: 12px;
+
+        .badge-icon {
+          width: 14px;
+          height: 14px;
+        }
+        .badge-text {
+          color: #374151;
+          font-size: 18px;
+          font-weight: 500;
+        }
+      }
+
+      .selected-date {
+        margin: 0 0 8px 0;
+        font-size: 28px;
+        font-weight: 700;
+        color: #1f2937; /* gray-800 */
+        line-height: 1.2;
+      }
+
+      .timezone {
+        margin: 0 0 20px 0;
+        color: #6b7280; /* gray-500 */
+        font-size: 14px;
+      }
+    }
+
+    .date-controls {
+      position: absolute;
+      right: 24px;
+      top: 24px;
+
+      .show-more-btn {
+        background: none;
+        border: none;
+        color: #1976d2; /* material blue */
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        padding: 0;
+        text-decoration: none;
+      }
+      .show-more-btn:hover {
+        text-decoration: underline;
+      }
+
+      .reset-btn {
+        background: none;
+        border: none;
+        color: #374151; /* material blue */
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        padding: 0;
+        text-decoration: none;
+      }
+      .reset-btn:hover {
+        text-decoration: underline;
+      }
+
+      .dates-popover {
+        overflow-y: auto;
+        max-height: 346px;
+        position: absolute;
+        top: calc(100% + 6px);
+        right: 0;
+        background: #ffffff;
+        border: 1px solid #e0e0e0;
+        border-radius: 10px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        z-index: 10;
+        min-width: 200px;
+        padding: 8px;
+
+        .date-option {
+          width: 100%;
+          background: none;
+          border: none;
+          padding: 10px 12px;
+          text-align: left;
+          font-size: 14px;
+          color: #374151;
+          border-radius: 6px;
+          cursor: pointer;
+        }
+        .date-option:hover {
+          background: #f5f5f5;
+        }
+        .date-option[aria-selected="true"] {
+          background: #e3f2fd;
+          color: #1976d2;
+          font-weight: 600;
+        }
+      }
+    }
+  }
+
+  /* Time slots (3 columns, selected looks like light fill + blue outline) */
+  .time-slots-grid {
+    padding: 0 24px 24px 24px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+
+    .time-slot {
+      background: #f6f7f9; /* light gray tile */
+      border: 1px solid #e5e7eb; /* soft border */
+      border-radius: 10px;
+      min-height: 56px;
+      padding: 14px 12px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #374151;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .time-slot:hover:not(:disabled) {
+      background: #eef4ff;
+      border-color: #2f6ce5; /* blue hover */
+    }
+
+    .time-slot.selected {
+      background: #eef4ff; /* light blue fill */
+      border-color: #2f6ce5;
+      box-shadow: 0 0 0 2px #2f6ce5 inset; /* blue outline */
+      color: #0f2d47; /* darker text */
+    }
+
+    .time-slot.disabled,
+    .time-slot:disabled {
+      background: #f3f4f6;
+      border-color: #e5e7eb;
+      color: #9ca3af;
+      cursor: not-allowed;
+    }
+
+    .no-slots-message {
+      grid-column: 1 / -1;
+      text-align: center;
+      color: #6b7280;
+      font-size: 16px;
+      padding: 40px 20px;
+    }
+  }
+
+  /* CTA button (blue-to-green gradient with green circular endcap + arrow) */
+  .schedule-section {
+    padding: 0 18px;
+    display: flex;
+    justify-content: flex-end;
+    bottom: 16px;
+    position: absolute;
+    width: 100%;
+
+    .schedule-btn {
+      position: relative;
+      background: linear-gradient(90deg, #1e63e9 0%, #0aa66e 100%);
+      border: none;
+      border-radius: 28px;
+      padding: 14px 56px 14px 20px; /* extra right for endcap */
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      transition: transform 0.15s ease, box-shadow 0.15s ease,
+        background 0.2s ease;
+    }
+
+    .schedule-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      background: linear-gradient(90deg, #1c57da 0%, #099e6a 100%);
+      box-shadow: 0 8px 24px rgba(30, 99, 233, 0.2);
+    }
+
+    /* Green circular endcap */
+    .schedule-btn::after {
+      content: "";
+      position: absolute;
+      right: 5px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      box-shadow: 0 6px 16px rgba(5, 150, 105, 0.35);
+    }
+
+    /* Arrow positioned over the endcap */
+    .schedule-btn .btn-arrow {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      z-index: 1;
+    }
+
+    .schedule-btn:disabled {
+      background: #e5e7eb;
+      color: #9ca3af;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    .schedule-btn:disabled::after {
+      background: #d1d5db;
+      box-shadow: none;
+    }
+  }
+}
+
+/* Screen-reader only utility (kept local for component) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.custom-alert {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+}
+
+.custom-alert-content {
+  background: white;
+  padding: 2em;
+  border-radius: 8px;
+  min-width: 300px;
+  text-align: center;
+}
+
+.alert-btn {
+  background: linear-gradient(90deg, #1e63e9, #0aa66e);
+  border: none;
+  border-radius: 28px;
+  padding: 8px 18px;
+  color: #fff;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
+}
+
+.alert-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: linear-gradient(90deg, #1c57da 0%, #099e6a 100%);
+  box-shadow: 0 8px 24px rgba(30, 99, 233, 0.2);
+}

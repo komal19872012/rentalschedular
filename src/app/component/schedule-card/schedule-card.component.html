@@ -1,0 +1,105 @@
+<div class="schedule-card" role="region" aria-labelledby="schedule-heading" aria-label="Schedule your tour">
+  <h2 id="schedule-heading" class="sr-only">Schedule your tour</h2>
+
+  <!-- Notification bar -->
+  <div class="notification-bar" role="note" aria-live="polite">
+    <div class="notification-content">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="12" cy="12" r="10" fill="#dbeafe" />
+        <path d="M13 8L9 14h3l-1 4 4-6h-3l1-4z" stroke="#0464BF" stroke-width="0.5" stroke-linecap="round"
+          stroke-linejoin="round" fill="none" />
+      </svg>
+      <span class="notification-text">Units are going fast— book your tour early to secure you spot!</span>
+    </div>
+  </div>
+
+  <!-- Header with date and controls -->
+  <div class="header-section">
+    <div class="date-info">
+      <div class="earliest-badge" *ngIf="isViewingEarliest()">
+        <svg width="24" height="24" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M8.82856 13.2902C8.76552 13.2285 8.71523 13.1544 8.68092 13.0721C8.64661 12.9898 8.62911 12.9013 8.62911 12.8117C8.62911 12.7221 8.64661 12.6335 8.68092 12.5512C8.71523 12.4689 8.76552 12.3944 8.82856 12.3328L12.3429 8.70832L12.6084 8.43466C12.7035 8.30327 12.7488 8.14082 12.7366 7.97734C12.7244 7.81387 12.6551 7.66059 12.5417 7.54574L12.3429 7.34054L8.82856 3.71588C8.71673 3.58981 8.65437 3.4251 8.65437 3.25423C8.65437 3.08335 8.71673 2.91864 8.82856 2.79257C8.94928 2.6647 9.11281 2.5899 9.28574 2.58353C9.45867 2.57716 9.62727 2.63985 9.75652 2.75851L13.6361 6.72494L14.3982 7.54574C14.461 7.60394 14.5115 7.67508 14.5459 7.75461C14.5803 7.83414 14.5983 7.92015 14.5983 8.00723C14.5983 8.09431 14.5803 8.18048 14.5459 8.26002C14.5115 8.33955 14.461 8.41069 14.3982 8.46889L13.6361 9.28952L9.75652 13.2902C9.69656 13.3549 9.62455 13.4066 9.54477 13.4418C9.46499 13.477 9.37962 13.4949 9.29287 13.4949C9.20611 13.4949 9.12009 13.477 9.04032 13.4418C8.96054 13.4066 8.88852 13.3549 8.82856 13.2902ZM5.34727 13.2902C5.28422 13.2285 5.23394 13.1544 5.19962 13.0721C5.16531 12.9898 5.14782 12.9013 5.14782 12.8117C5.14782 12.7221 5.16531 12.6335 5.19962 12.5512C5.23394 12.4689 5.28422 12.3944 5.34727 12.3328L8.86159 8.70832H2.06478C1.88891 8.70832 1.7203 8.63621 1.59594 8.50796C1.47158 8.3797 1.40167 8.20581 1.40167 8.02443C1.40167 7.84305 1.47158 7.66898 1.59594 7.54073C1.7203 7.41247 1.88891 7.34054 2.06478 7.34054H8.86159L5.34727 3.71588C5.31411 3.68169 5.2807 3.64756 5.24754 3.61337C5.19312 3.54377 5.15285 3.46373 5.12839 3.37795C5.10394 3.29216 5.09584 3.20221 5.10508 3.11331C5.11432 3.0244 5.14062 2.93818 5.18214 2.85969C5.22366 2.78119 5.27978 2.71195 5.34727 2.65582C5.41476 2.59969 5.49203 2.55782 5.57521 2.5326C5.65839 2.50738 5.74544 2.49937 5.83165 2.50889C5.91785 2.51842 6.00161 2.54538 6.07772 2.5882C6.15383 2.63102 6.2208 2.6889 6.27523 2.75851L10.917 7.54574C10.98 7.60735 11.0303 7.68149 11.0646 7.76379C11.0989 7.8461 11.117 7.93482 11.117 8.02443C11.117 8.11403 11.0989 8.20258 11.0646 8.28489C11.0303 8.3672 10.98 8.44151 10.917 8.50312L6.27523 13.2902C6.21527 13.3549 6.14325 13.4066 6.06347 13.4418C5.9837 13.477 5.89833 13.4949 5.81157 13.4949C5.72481 13.4949 5.6388 13.477 5.55902 13.4418C5.47924 13.4066 5.40723 13.3549 5.34727 13.2902Z"
+            fill="#34C759" />
+        </svg>
+
+        <span class="badge-text">Earliest Available</span>
+      </div>
+
+      <h3 class="selected-date" aria-live="polite">{{ formattedDate }}</h3>
+      <p class="timezone">Time Zone: {{ tz() }}</p>
+    </div>
+
+    <div class="date-controls">
+      <button class="show-more-btn m-1" type="button" (click)="toggleMore()" [attr.aria-expanded]="showMore()"
+        aria-controls="more-dates-popover">
+        Show More Dates
+      </button>
+
+      <div id="more-dates-popover" class="dates-popover" *ngIf="showMore()" role="listbox"
+        aria-label="More available dates">
+        <button class="date-option" *ngFor="let d of moreDates()" (click)="chooseDate(d.key)" role="option"
+          [attr.aria-selected]="formattedDate === (d.date | date : 'EEE, MMM d')"
+          [attr.aria-label]="'Choose date ' + (d.date | date : 'EEEE, MMMM d')">
+          {{ d.date | date : "EEE, MMM d" }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Time slots grid -->
+  <div class="time-slots-grid" role="list" aria-label="Available time slots for selected date">
+    <button *ngFor="let s of slots; let i = index" class="time-slot" role="listitem"
+      [class.selected]="selectedTime() === s.time" [class.disabled]="s.disabled" [disabled]="s.disabled"
+      (click)="selectTime(s.time, s.disabled)" [attr.aria-pressed]="selectedTime() === s.time"
+      [attr.aria-label]="'Time slot ' + s.time + (s.disabled ? ', unavailable' : (selectedTime() === s.time ? ', selected' : ''))">
+      {{ s.time }}
+    </button>
+
+    <div class="no-slots-message" *ngIf="slots.length === 0" aria-live="polite">
+      No slots available for this day.
+    </div>
+  </div>
+
+  <!-- Schedule button -->
+  <div class="schedule-section">
+    <button class="schedule-btn" [disabled]="!selectedTime()" (click)="confirm()" [attr.aria-disabled]="!selectedTime()"
+      aria-label="Schedule now">
+      <span class="btn-text">SCHEDULE NOW</span>
+      <span>
+        <svg class="btn-arrow" width="19" height="16" viewBox="0 0 19 16" fill="none"
+          xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M18.0307 7.22125L11.6107 0.80125C11.2507 0.44125 10.6707 0.44125 10.3107 0.80125C9.95072 1.16125 9.95072 1.74125 10.3107 2.10125L15.1607 6.94125H0.950715C0.440715 6.92125 0.0207185 7.32125 0.000718527 7.83125C-0.0192815 8.34125 0.380718 8.76125 0.890718 8.78125C0.910718 8.78125 0.930716 8.78125 0.950715 8.78125H15.1507L10.3007 13.6412C9.94072 14.0012 9.94072 14.5813 10.3007 14.9413C10.6607 15.3013 11.2407 15.3013 11.6007 14.9413L18.0107 8.52125C18.3707 8.16125 18.3707 7.58125 18.0107 7.22125H18.0307Z"
+            fill="#F5F5F5" />
+        </svg>
+
+      </span>
+    </button>
+  </div>
+</div>
+
+<!-- Add this to your main HTML file, e.g., index.html -->
+<div id="custom-alert" class="custom-alert">
+  <div class="custom-alert-content">
+    <span id="custom-alert-message"></span>
+    <br><br>
+    <button class="btn alert-btn" (click)="resetToPreferredDay()">OK</button>
+  </div>
+</div>
+
+<!--
+Note: The class "sr-only" should be defined in your global/component stylesheet to visually hide headings while keeping them available to screen readers:
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+-->

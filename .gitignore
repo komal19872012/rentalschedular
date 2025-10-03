@@ -1,0 +1,15 @@
+.DS_Store
+node_modules/
+dist/
+build/
+coverage/
+.env
+.parcel-cache/
+.cache/
+npm-debug.log*
+.vscode/
+.idea/
+*.log
+package-lock.json
+.angular/
+
